@@ -2,10 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Christmas card that sounds like a person</title>
+<meta name="description" content="Deadpan Christmas cards for Kerala families. One button, endless cards. Save it and send it on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Christmas card that sounds like a person">
+<meta property="og:description" content="Merry Christmas. May your cake be dense and your relatives not. Tap for another one, save it, send it on WhatsApp.">
+<meta property="og:image" content="https://aghosh-mv.github.io/christmas-cards/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Christmas card that sounds like a person">
+<meta name="twitter:description" content="Merry Christmas. May your cake be dense and your relatives not.">
+<meta name="twitter:image" content="https://aghosh-mv.github.io/christmas-cards/og.jpg">
+<meta name="theme-color" content="#f8f0e2">
+<link rel="apple-touch-icon" href="og.jpg">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f8f0e2; }
+  body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    color: #211b18;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+  .card { width: 100%; display: block; border-radius: 3px; box-shadow: 0 12px 34px rgba(38,26,18,.18); background: #efe3cd; aspect-ratio: 4 / 5; }
+  .row { display: flex; gap: 10px; }
+  button {
+    flex: 1;
+    font: inherit;
+    font-size: 17px;
+    min-height: 52px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #next { background: #211b18; color: #f8f0e2; }
+  #next:active { background: #3a3029; }
+  #save { background: transparent; color: #211b18; border-color: rgba(33,27,24,.28); }
+  #save:active { background: rgba(33,27,24,.06); }
+  .note { margin: 2px 0 0; text-align: center; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; line-height: 1.45; color: #6d625a; min-height: 18px; }
+</style>
 </head>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0f1512;color:#e8efe9">
-<p style="font-size:18px;opacity:.85">Getting the cards ready&hellip;</p>
+<body>
+<main>
+  <img id="card" class="card" alt="Christmas card" width="1080" height="1350">
+  <div class="row">
+    <button id="next" type="button">Another one</button>
+    <button id="save" type="button">Save</button>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+<script src="lines.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
